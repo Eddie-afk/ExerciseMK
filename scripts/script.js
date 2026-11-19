@@ -16,32 +16,7 @@ const userInfoDescription = document.querySelector(".profile_description");
 // =========================
 // PERSONAJES PREDETERMINADOS
 // =========================
-const data = [
-  {
-    id: "sub-zero",
-    title: "Sub-Zero",
-    link: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNGoaox9AzrBuOXDqSGcmFqLThUpKn52ZFtue3ta_-H0YS1_OKyuJHRpo&s=10",
-    description: "Lin-Kuei",
-    likes: 0,
-    isLocal: true,
-  },
-  {
-    id: "cyrax",
-    title: "Cyrax",
-    link: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRK8KRT7eHuj9C8shPQ_R6TB4DpSqSUD_oOZ0QGKPJicndfjmbUo9sKrE8&s=10",
-    description: "Lin-Kuei",
-    likes: 0,
-    isLocal: true,
-  },
-  {
-    id: "liu-kang",
-    title: "Liu Kang",
-    link: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa2NOC_Aq5DRYdofU-_Ouy_1g5JQE2GQnHksXFFJcVG2aChWT9H3n0zVV9&s=10",
-    description: "Shaolin",
-    likes: 0,
-    isLocal: true,
-  },
-];
+
 
 // =========================
 // LOCAL STORAGE
