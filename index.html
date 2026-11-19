@@ -1,15 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Mi diseño Eddie Burciaga</title>
+
     <link rel="stylesheet" href="./pages/index.css" />
   </head>
 
   <body>
     <header>
       <img src="./images/images.png" alt="" class="header_logo" />
+
       <nav class="nav">
         <ul class="nav_links">
           <li class="nav_link">Iniciar sesion</li>
@@ -19,18 +22,27 @@
 
     <main class="main">
       <section class="top">
+        <div class="popup" id="popup-image">
+          <div class="popup__container">
+            <div class="popup__content"></div>
+          </div>
+        </div>
+
         <div class="top_container">
           <div>
-            <img src="./images/scorpion.jpg" alt="" class="top_image" />
+            <img src="./images/scorpion.jpg" alt="Scorpion" class="top_image" />
           </div>
 
           <div class="top-left">
+            <div class="Userinfo"></div>
+
             <h2 class="profile_name">Scorpion</h2>
+
             <h3 class="profile_description">Espectro del infierno</h3>
 
-            <br />
-
-            <button class="user_info_edit">Editar usuario</button>
+            <div class="button_user">
+              <button class="user_info_edit">Editar usuario</button>
+            </div>
           </div>
 
           <div class="top-middle"></div>
@@ -40,6 +52,8 @@
           </div>
         </div>
 
+        <!-- POPUP EDITAR USUARIO -->
+
         <div class="popup_user" id="popup_user">
           <div class="popup_container">
             <div class="popup_tittle">Titulo del Popup</div>
@@ -47,22 +61,24 @@
             <button class="popup_close_user">X</button>
 
             <div class="popup_content">
-              <form action="" class="form">
-                <label for="name"> Nombre </label>
+              <form action="" class="form" id="user-name-popup">
+                <label for="user-name">Nombre</label>
 
                 <input
                   type="text"
-                  class="form_name"
+                  id="user-name"
+                  class="form__input"
                   name="name"
                   maxlength="30"
                   required
                 />
 
-                <label for="description"> Descripcion </label>
+                <label for="user-description"> Descripcion </label>
 
                 <input
                   type="text"
-                  class="form_description"
+                  id="user-description"
+                  class="form__input"
                   name="description"
                   maxlength="100"
                 />
@@ -75,6 +91,8 @@
           </div>
         </div>
 
+        <!-- POPUP AGREGAR TARJETA -->
+
         <div class="popup_card" id="popup_card">
           <div class="popup_container">
             <div class="popup_tittle">Titulo del Popup</div>
@@ -82,17 +100,33 @@
             <button class="popup_close_card">X</button>
 
             <div class="popup_content">
-              <form action="" class="form">
-                <label for="name">Nombre de personaje</label>
-                <input type="text" class="form_name" name="name" required />
+              <form action="" class="form" id="form-characters">
+                <label for="card-name"> Nombre de personaje </label>
 
-                <label for="link">Link de imagen</label>
-                <input type="text" class="form_link" name="link" required />
-
-                <label for="description">Descripcion</label>
                 <input
                   type="text"
-                  class="form_description"
+                  id="card-name"
+                  class="form__input"
+                  name="name"
+                  required
+                />
+
+                <label for="card-link"> Link de imagen </label>
+
+                <input
+                  type="text"
+                  id="card-link"
+                  class="form__input"
+                  name="link"
+                  required
+                />
+
+                <label for="card-description"> Descripcion </label>
+
+                <input
+                  type="text"
+                  id="card-description"
+                  class="form__input"
                   name="description"
                 />
 
@@ -106,9 +140,13 @@
       </section>
     </main>
 
+    <!-- CONTENEDOR DE TARJETAS -->
+
     <section class="content">
       <div class="card_container"></div>
     </section>
+
+    <!-- PLANTILLA DE TARJETAS -->
 
     <template id="card_template">
       <div class="card">
@@ -117,8 +155,10 @@
         <img src="./images/images.png" alt="" class="card_image" />
 
         <p class="card_description">Infierno</p>
+
         <div class="card__buttons">
           <button class="card__button">♥</button>
+
           <button class="card__delete">🗑</button>
         </div>
       </div>
@@ -128,7 +168,9 @@
 
     <footer class="footer">
       <h3>MORTAL KOMBAT</h3>
+
       <p>Choose your fighter.</p>
+
       <p>Proyecto realizado por Eddie Burciaga Alumno de UTLD</p>
     </footer>
   </body>

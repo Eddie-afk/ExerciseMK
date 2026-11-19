@@ -1,41 +1,21 @@
-const popup = document.querySelector("#popup_user");
-const popupCard = document.querySelector("#popup_card");
+import PopupWithForm from "./Components/PopupWithForm.js";
+import Card from "./Components/Card.js";
+import Api from "../utils/Api.js";
+
+// =========================
+// ELEMENTOS DEL HTML
+// =========================
+const api = new Api("https://6aec8855fc3b911e6fd54908.mockapi.io/api/v1");
 
 const userInfoEdit = document.querySelector(".user_info_edit");
 const cardInfoEdit = document.querySelector(".top_button button");
-
-const popupClose = popup.querySelector(".popup_close_user");
-const popupCloseCard = popupCard.querySelector(".popup_close_card");
-
-const card_template = document.querySelector("#card_template");
-const container = document.querySelector(".card_container");
-
-// =========================
-// FORMULARIO EDITAR USUARIO
-// =========================
-
-const form = popup.querySelector(".form");
-
-const formName = popup.querySelector(".form_name");
-const formDespcription = popup.querySelector(".form_description");
 
 const userInfoName = document.querySelector(".profile_name");
 const userInfoDescription = document.querySelector(".profile_description");
 
 // =========================
-// FORMULARIO AGREGAR TARJETA
-// =========================
-
-const formChar = popupCard.querySelector(".form");
-
-const formCharName = popupCard.querySelector(".form_name");
-const formCharLink = popupCard.querySelector(".form_link");
-const formCharDescription = popupCard.querySelector(".form_description");
-
-// =========================
 // PERSONAJES PREDETERMINADOS
 // =========================
-
 const data = [
   {
     id: "sub-zero",
@@ -43,29 +23,29 @@ const data = [
     link: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNGoaox9AzrBuOXDqSGcmFqLThUpKn52ZFtue3ta_-H0YS1_OKyuJHRpo&s=10",
     description: "Lin-Kuei",
     likes: 0,
+    isLocal: true,
   },
-
   {
     id: "cyrax",
     title: "Cyrax",
     link: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRK8KRT7eHuj9C8shPQ_R6TB4DpSqSUD_oOZ0QGKPJicndfjmbUo9sKrE8&s=10",
     description: "Lin-Kuei",
     likes: 0,
+    isLocal: true,
   },
-
   {
     id: "liu-kang",
     title: "Liu Kang",
     link: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa2NOC_Aq5DRYdofU-_Ouy_1g5JQE2GQnHksXFFJcVG2aChWT9H3n0zVV9&s=10",
     description: "Shaolin",
     likes: 0,
+    isLocal: true,
   },
 ];
 
 // =========================
 // LOCAL STORAGE
 // =========================
-
 const STORAGE_KEY = "mortalKombatCards";
 
 let personajes;
@@ -80,188 +60,140 @@ try {
   personajes = [...data];
 }
 
-// Guardar personajes
-
 const saveCards = () => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(personajes));
 };
 
 // =========================
-// CREAR TARJETA
+// CARGAR PERFIL GUARDADO
 // =========================
+try {
+  const perfilGuardado = JSON.parse(
+    localStorage.getItem("mortalKombatProfile"),
+  );
 
-const createCard = (personaje) => {
-  const card = card_template.content.cloneNode(true);
-
-  const cardElement = card.querySelector(".card");
-
-  const cardTitle = card.querySelector(".card_title");
-  const cardImage = card.querySelector(".card_image");
-  const cardDescription = card.querySelector(".card_description");
-
-  const cardButton = card.querySelector(".card__button");
-  const cardDelete = card.querySelector(".card__delete");
-
-  cardTitle.textContent = personaje.title;
-
-  cardImage.src = personaje.link;
-  cardImage.alt = personaje.title;
-
-  cardDescription.textContent = personaje.description;
-
-  // =========================
-  // BOTÓN LIKE
-  // =========================
-
-  if (cardButton) {
-    cardButton.textContent = `♥ ${personaje.likes || 0}`;
-
-    cardButton.addEventListener("click", () => {
-      personaje.likes = (personaje.likes || 0) + 1;
-
-      cardButton.textContent = `♥ ${personaje.likes}`;
-
-      saveCards();
-
-      console.log(`Le diste like a ${personaje.title}`);
-    });
+  if (perfilGuardado) {
+    userInfoName.textContent = perfilGuardado.name;
+    userInfoDescription.textContent = perfilGuardado.description;
   }
+} catch (error) {
+  console.log("No se pudo cargar el perfil guardado");
+}
 
-  // =========================
-  // BOTÓN ELIMINAR
-  // =========================
+// =========================
+// FUNCIÓN PARA INSTANCIAR TARJETAS
+// =========================
+const renderCard = (personaje) => {
+  const card = new Card(personaje, "#card_template", {
+    handleLikeClick: (cardData) => {
+      if (cardData.isLocal) {
+        saveCards();
+      } else {
+        api
+          .updateLikes(cardData.id, cardData.likes)
+          .catch((err) => console.error("Error al actualizar like:", err));
+      }
+    },
+    handleDeleteClick: (cardData, cardElement) => {
+      if (cardData.isLocal) {
+        personajes = personajes.filter((item) => item.id !== cardData.id);
+        saveCards();
+        cardElement.remove();
+      } else {
+        api
+          .deleteCard(cardData.id)
+          .then(() => {
+            cardElement.remove();
+          })
+          .catch((err) => console.error("Error al eliminar tarjeta:", err));
+      }
+    },
+  });
 
-  if (cardDelete) {
-    cardDelete.addEventListener("click", () => {
-      personajes = personajes.filter((item) => item.id !== personaje.id);
-
-      saveCards();
-
-      cardElement.remove();
-
-      console.log(`${personaje.title} eliminado`);
-    });
-  }
-
-  container.append(card);
+  card.render();
 };
 
 // =========================
-// MOSTRAR TARJETAS
+// MOSTRAR TARJETAS (LOCAL + API)
 // =========================
-
 personajes.forEach((personaje) => {
-  createCard(personaje);
+  renderCard(personaje);
 });
+
+api
+  .getCards()
+  .then((cardsFromApi) => {
+    cardsFromApi.forEach((personaje) => {
+      renderCard(personaje);
+    });
+  })
+  .catch((err) => console.error("Error al cargar tarjetas de la API:", err));
+
+// =========================
+// CREAR POPUP EDITAR USUARIO
+// =========================
+const popupUser = new PopupWithForm("#popup_user", (data) => {
+  userInfoName.textContent = data.name;
+  userInfoDescription.textContent = data.description;
+
+  const perfil = {
+    name: data.name,
+    description: data.description,
+  };
+
+  localStorage.setItem("mortalKombatProfile", JSON.stringify(perfil));
+});
+
+// =========================
+// CREAR POPUP AGREGAR TARJETA
+// =========================
+const popupNewCard = new PopupWithForm("#popup_card", (data) => {
+  const nuevoPersonaje = {
+    title: data.name,
+    link: data.link,
+    description: data.description,
+    likes: 0,
+  };
+
+  api
+    .addCard(nuevoPersonaje)
+    .then((cardCreada) => {
+      renderCard(cardCreada);
+    })
+    .catch((err) => {
+      console.error("No se pudo guardar en API, guardando localmente:", err);
+      const personajeLocal = {
+        ...nuevoPersonaje,
+        id: Date.now().toString(),
+        isLocal: true,
+      };
+      personajes.push(personajeLocal);
+      saveCards();
+      renderCard(personajeLocal);
+    });
+});
+
+// =========================
+// CONFIGURAR EVENTOS
+// =========================
+popupUser.setEventListeners();
+popupNewCard.setEventListeners();
 
 // =========================
 // ABRIR POPUP EDITAR USUARIO
 // =========================
-
 userInfoEdit.addEventListener("click", () => {
-  // Mostrar valores actuales en el formulario
-  formName.value = userInfoName.textContent;
-  formDespcription.value = userInfoDescription.textContent;
+  popupUser.setInputValues({
+    name: userInfoName.textContent,
+    description: userInfoDescription.textContent,
+  });
 
-  popup.classList.add("popup_open");
-
-  console.log("Popup editar usuario abierto");
+  popupUser.open("Editar usuario");
 });
 
 // =========================
 // ABRIR POPUP AGREGAR TARJETA
 // =========================
-
 cardInfoEdit.addEventListener("click", () => {
-  popupCard.classList.add("popup_open");
-
-  console.log("Popup agregar tarjeta abierto");
+  popupNewCard.open("Agregar tarjeta");
 });
-
-// =========================
-// CERRAR POPUP USUARIO
-// =========================
-
-popupClose.addEventListener("click", () => {
-  popup.classList.remove("popup_open");
-
-  console.log("Popup usuario cerrado");
-});
-
-// =========================
-// CERRAR POPUP TARJETA
-// =========================
-
-popupCloseCard.addEventListener("click", () => {
-  popupCard.classList.remove("popup_open");
-
-  console.log("Popup tarjeta cerrado");
-});
-
-// =========================
-// EDITAR USUARIO
-// =========================
-
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  userInfoName.textContent = formName.value;
-  userInfoDescription.textContent = formDespcription.value;
-
-  // Guardar perfil
-  const perfil = {
-    name: formName.value,
-    description: formDespcription.value,
-  };
-
-  localStorage.setItem("mortalKombatProfile", JSON.stringify(perfil));
-
-  popup.classList.remove("popup_open");
-
-  console.log("Perfil actualizado");
-});
-
-// =========================
-// AGREGAR NUEVO PERSONAJE
-// =========================
-
-formChar.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const personaje = {
-    id: Date.now().toString(),
-    title: formCharName.value,
-    link: formCharLink.value,
-    description: formCharDescription.value,
-    likes: 0,
-  };
-
-  // Agregar al arreglo
-  personajes.push(personaje);
-
-  // Guardar
-  saveCards();
-
-  // Crear tarjeta
-  createCard(personaje);
-
-  // Limpiar formulario
-  formChar.reset();
-
-  // Cerrar popup
-  popupCard.classList.remove("popup_open");
-
-  console.log("Personaje agregado:", personaje);
-});
-
-// =========================
-// CARGAR PERFIL GUARDADO
-// =========================
-
-const perfilGuardado = JSON.parse(localStorage.getItem("mortalKombatProfile"));
-
-if (perfilGuardado) {
-  userInfoName.textContent = perfilGuardado.name;
-
-  userInfoDescription.textContent = perfilGuardado.description;
-}
