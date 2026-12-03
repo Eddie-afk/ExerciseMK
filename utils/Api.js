@@ -1,6 +1,7 @@
 class Api {
-  constructor(baseUrl) {
+  constructor(baseUrl, usersBaseUrl = baseUrl) {
     this._baseUrl = baseUrl;
+    this._usersBaseUrl = usersBaseUrl;
   }
 
   _checkResponse(res) {
@@ -10,6 +11,36 @@ class Api {
     return res.json();
   }
 
+  // =========================
+  // MÉTODOS DE USUARIO (SEGUNDO ENDPOINT)
+  // =========================
+  getUserInfo() {
+    return fetch(`${this._usersBaseUrl}/users`).then(this._checkResponse);
+  }
+
+  createUserInfo(data) {
+    return fetch(`${this._usersBaseUrl}/users`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    }).then(this._checkResponse);
+  }
+
+  updateUserInfo(userId, data) {
+    return fetch(`${this._usersBaseUrl}/users/${userId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    }).then(this._checkResponse);
+  }
+
+  // =========================
+  // MÉTODOS DE TARJETAS (ENDPOINT PRINCIPAL)
+  // =========================
   getCards() {
     return fetch(`${this._baseUrl}/cards`).then(this._checkResponse);
   }

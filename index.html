@@ -69,7 +69,6 @@
             <div class="popup_content">
               <form action="" class="form" id="user-name-popup" novalidate>
                 <label for="user-name">Nombre</label>
-
                 <input
                   type="text"
                   id="user-name"
@@ -82,7 +81,6 @@
                 <span class="form__input-error user-name-error"></span>
 
                 <label for="user-description">Descripcion</label>
-
                 <input
                   type="text"
                   id="user-description"
@@ -93,6 +91,16 @@
                   required
                 />
                 <span class="form__input-error user-description-error"></span>
+
+                <label for="user-avatar">Link de imagen de perfil</label>
+                <input
+                  type="url"
+                  id="user-avatar"
+                  class="form__input"
+                  name="avatar"
+                  required
+                />
+                <span class="form__input-error user-avatar-error"></span>
 
                 <button type="submit" class="form_button" id="form_button-user">
                   Save

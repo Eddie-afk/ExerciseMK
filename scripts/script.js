@@ -6,9 +6,12 @@ import FormValidator from "./Components/FormValidator.js";
 import Api from "../utils/Api.js";
 
 // =========================
-// ELEMENTOS DEL HTML
+// ELEMENTOS DEL HTML Y ENDPOINTS
 // =========================
-const api = new Api("https://6aec8855fc3b911e6fd54908.mockapi.io/api/v1");
+const api = new Api(
+  "https://6aec8855fc3b911e6fd54908.mockapi.io/api/v1", // Endpoint principal (tarjetas)
+  "TU_SEGUNDO_ENDPOINT_AQUI", // Segundo endpoint (usuarios)
+);
 window.api = api;
 
 const userInfoEdit = document.querySelector(".user_info_edit");
@@ -16,6 +19,7 @@ const cardInfoEdit = document.querySelector(".top_button button");
 
 const userInfoName = document.querySelector(".profile_name");
 const userInfoDescription = document.querySelector(".profile_description");
+const userInfoAvatar = document.querySelector(".top_image");
 
 const formUserElement = document.querySelector("#user-name-popup");
 const formCardElement = document.querySelector("#form-characters");
@@ -99,8 +103,10 @@ const saveCards = () => {
 };
 
 // =========================
-// CARGAR PERFIL GUARDADO
+// CARGAR PERFIL (LOCAL STORAGE + SEGUNDO ENDPOINT)
 // =========================
+let currentUserId = null;
+
 try {
   const perfilGuardado = JSON.parse(
     localStorage.getItem("mortalKombatProfile"),
@@ -109,10 +115,44 @@ try {
   if (perfilGuardado) {
     userInfoName.textContent = perfilGuardado.name;
     userInfoDescription.textContent = perfilGuardado.description;
+    if (perfilGuardado.avatar) {
+      userInfoAvatar.src = perfilGuardado.avatar;
+      userInfoAvatar.alt = perfilGuardado.name;
+    }
+    if (perfilGuardado.id) {
+      currentUserId = perfilGuardado.id;
+    }
   }
 } catch (error) {
-  console.log("No se pudo cargar el perfil guardado");
+  console.log("No se pudo cargar el perfil guardado localmente");
 }
+
+api
+  .getUserInfo()
+  .then((users) => {
+    if (Array.isArray(users) && users.length > 0) {
+      const userFromApi = users[0];
+      currentUserId = userFromApi.id;
+      userInfoName.textContent = userFromApi.name;
+      userInfoDescription.textContent = userFromApi.description;
+
+      if (userFromApi.avatar) {
+        userInfoAvatar.src = userFromApi.avatar;
+        userInfoAvatar.alt = userFromApi.name;
+      }
+
+      localStorage.setItem(
+        "mortalKombatProfile",
+        JSON.stringify({
+          id: userFromApi.id,
+          name: userFromApi.name,
+          description: userFromApi.description,
+          avatar: userFromApi.avatar || userInfoAvatar.src,
+        }),
+      );
+    }
+  })
+  .catch((err) => console.error("Error al cargar usuario desde API:", err));
 
 // =========================
 // ESTADO DE TARJETA EN EDICIÓN
@@ -217,7 +257,7 @@ const createCardElement = (item) => {
 };
 
 // =========================
-// MOSTRAR TARJETAS CON SECTION (LOCAL + API)
+// MOSTRAR TARJETAS CON SECTION (LOCAL + ENDPOINT PRINCIPAL)
 // =========================
 const cardSection = new Section(
   {
@@ -251,18 +291,42 @@ api
   .catch((err) => console.error("Error al cargar tarjetas de la API:", err));
 
 // =========================
-// CREAR POPUP EDITAR USUARIO
+// CREAR POPUP EDITAR USUARIO (GUARDAR EN SEGUNDO ENDPOINT + LOCAL)
 // =========================
-const popupUser = new PopupWithForm("#popup_user", (data) => {
-  userInfoName.textContent = data.name;
-  userInfoDescription.textContent = data.description;
-
+const popupUser = new PopupWithForm("#popup_user", (formData) => {
   const perfil = {
-    name: data.name,
-    description: data.description,
+    name: formData.name,
+    description: formData.description,
+    avatar: formData.avatar,
   };
 
-  localStorage.setItem("mortalKombatProfile", JSON.stringify(perfil));
+  userInfoName.textContent = perfil.name;
+  userInfoDescription.textContent = perfil.description;
+  userInfoAvatar.src = perfil.avatar;
+  userInfoAvatar.alt = perfil.name;
+
+  const request = currentUserId
+    ? api.updateUserInfo(currentUserId, perfil)
+    : api.createUserInfo(perfil);
+
+  request
+    .then((userSaved) => {
+      currentUserId = userSaved.id;
+      localStorage.setItem(
+        "mortalKombatProfile",
+        JSON.stringify({
+          id: userSaved.id,
+          name: userSaved.name,
+          description: userSaved.description,
+          avatar: userSaved.avatar,
+        }),
+      );
+      console.log("Usuario guardado en MockAPI:", userSaved);
+    })
+    .catch((err) => {
+      console.error("Error al guardar usuario en API, guardado local:", err);
+      localStorage.setItem("mortalKombatProfile", JSON.stringify(perfil));
+    });
 });
 
 // =========================
@@ -309,9 +373,14 @@ popupImage.setEventListeners();
 // ABRIR POPUP EDITAR USUARIO
 // =========================
 userInfoEdit.addEventListener("click", () => {
+  const currentAvatar = userInfoAvatar.src.startsWith("http")
+    ? userInfoAvatar.src
+    : "";
+
   popupUser.setInputValues({
     name: userInfoName.textContent,
     description: userInfoDescription.textContent,
+    avatar: currentAvatar,
   });
   userFormValidator.resetValidation();
   popupUser.open("Editar usuario");
