@@ -1,112 +1,264 @@
+/* =========================
+   FONDOS DE TODOS LOS POPUPS
+========================= */
 .popup_user,
-.popup_card {
+.popup_card,
+.popup_image_modal,
+.popup_edit_card {
   position: fixed;
   top: 0;
   left: 0;
-
   width: 100%;
   height: 100%;
-
-  background-color: rgba(0, 0, 0, 0.75);
-
+  background-color: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(6px);
   display: none;
   justify-content: center;
   align-items: center;
-
   z-index: 1000;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
 .popup_open {
   display: flex;
 }
 
+/* =========================
+   CONTENEDOR PRINCIPAL DE POPUPS
+========================= */
 .popup_container {
-  width: 350px;
-  padding: 25px;
-
-  background-color: #1c1c1c;
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  background: linear-gradient(160deg, #1c1c1c, #141414);
   color: white;
-
   border: 2px solid #a40000;
-  border-radius: 12px;
-
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
-
+  border-radius: 14px;
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.9),
+    0 0 20px rgba(208, 0, 0, 0.25);
   position: relative;
+  box-sizing: border-box;
 }
 
 .popup_tittle {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: bold;
-  margin-bottom: 20px;
-
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 22px;
+  padding-right: 35px;
   color: #d00000;
+  text-shadow: 0 0 8px rgba(208, 0, 0, 0.5);
 }
 
+/* =========================
+   BOTONES DE CERRAR (X)
+========================= */
 .popup_close_user,
-.popup_close_card {
+.popup_close_card,
+.popup_close_image,
+.popup_close_edit_card {
   position: absolute;
-  top: 10px;
-  right: 10px;
-
-  width: 35px;
-  height: 35px;
-
-  border: none;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d00000;
   border-radius: 50%;
-
   background-color: #a40000;
   color: white;
-
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  z-index: 10;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .popup_close_user:hover,
-.popup_close_card:hover {
+.popup_close_card:hover,
+.popup_close_image:hover,
+.popup_close_edit_card:hover {
   background-color: #d00000;
+  transform: rotate(90deg);
 }
 
+/* =========================
+   FORMULARIOS (USUARIO, NUEVA TARJETA Y EDITAR TARJETA)
+========================= */
 .form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .form label {
-  font-size: 15px;
+  font-size: 14px;
+  color: #bbb;
+  font-weight: bold;
+  text-align: left;
 }
 
 .form input {
-  padding: 10px;
-
+  padding: 11px 12px;
   border: 1px solid #555;
-  border-radius: 6px;
-
+  border-radius: 8px;
   background-color: #292929;
   color: white;
-
+  font-size: 15px;
   outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .form input:focus {
   border-color: #d00000;
+  box-shadow: 0 0 8px rgba(208, 0, 0, 0.4);
 }
 
 .form_button {
-  margin-top: 10px;
-  padding: 11px;
-
-  border: none;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #d00000;
   border-radius: 8px;
-
-  background-color: #a40000;
+  background: linear-gradient(90deg, #a40000, #d00000);
   color: white;
-
   cursor: pointer;
   font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(208, 0, 0, 0.3);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .form_button:hover {
-  background-color: #d00000;
+  background: #d00000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(208, 0, 0, 0.55);
+}
+
+/* =========================
+   ESTILOS DE VALIDACIÓN
+========================= */
+.form__input_type_error {
+  border-color: #d00000 !important;
+  box-shadow: 0 0 6px rgba(208, 0, 0, 0.5);
+}
+
+.form__input-error {
+  color: #d00000;
+  font-size: 12px;
+  min-height: 16px;
+  display: block;
+  margin-top: -6px;
+  text-align: left;
+}
+
+.form__input-error_active {
+  visibility: visible;
+}
+
+.form_button_disabled,
+.form_button:disabled {
+  background: #292929;
+  color: #777;
+  border: 1px solid #555;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.form_button_disabled:hover,
+.form_button:disabled:hover {
+  background: #292929;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================
+   VISTA AMPLIADA DE TARJETA (#popup-image)
+========================= */
+.popup_image_container {
+  max-width: 500px;
+  padding: 28px 24px 24px 24px;
+  background: linear-gradient(165deg, #1c1c1c 0%, #080808 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.popup__image {
+  width: 100%;
+  max-height: 48vh;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid #a40000;
+  background-color: #050505;
+  box-shadow: 0 0 18px rgba(208, 0, 0, 0.45);
+}
+
+.popup__title {
+  margin: 4px 0 0 0;
+  padding: 0;
+  font-size: 28px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #d00000;
+  text-shadow: 0 0 10px rgba(208, 0, 0, 0.75);
+}
+
+.popup__description {
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  background-color: #141414;
+  border: 1px solid #292929;
+  border-left: 3px solid #a40000;
+  border-radius: 8px;
+  color: #bbb;
+  font-size: 16px;
+  line-height: 1.5;
+  max-height: 130px;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.popup__edit-btn {
+  width: 100%;
+  margin-top: 4px;
+  padding: 13px 20px;
+  background: linear-gradient(90deg, #a40000, #d00000);
+  color: white;
+  border: 1px solid #d00000;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(208, 0, 0, 0.35);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.popup__edit-btn:hover {
+  background: #d00000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(208, 0, 0, 0.65);
 }

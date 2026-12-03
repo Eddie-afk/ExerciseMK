@@ -1,73 +1,140 @@
 .card {
-  padding: 15px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  width: 250px;
-  min-height: 420px;
-
-  transition: 0.3s;
-
+  width: 270px;
+  min-height: 440px;
+  background: linear-gradient(180deg, #1c1c1c 0%, #080808 100%);
+  border: 2px solid #a40000;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
   color: white;
-}
-.card_description {
-  color: #bbb;
-  text-align: center;
-
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-
   overflow: hidden;
-  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #d00000;
+  box-shadow: 0 12px 28px rgba(208, 0, 0, 0.35);
 }
 
 .card_title {
+  margin: 0 0 12px 0;
+  font-size: 22px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   color: #d00000;
+  text-shadow: 0 0 8px rgba(208, 0, 0, 0.6);
   text-align: center;
-
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .card_image {
   width: 100%;
-  height: 280px;
+  height: 270px;
   object-fit: cover;
   border-radius: 10px;
+  border: 2px solid #a40000;
+  transition: transform 0.3s ease;
+}
 
-  border: 3px solid #a40000;
+.card:hover .card_image {
+  transform: scale(1.03);
+}
+
+.card_description {
+  margin: 14px 0;
+  color: #bbb;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #292929;
+  width: 100%;
+  gap: 8px;
 }
 
 .card__button,
+.card__dislike,
 .card__delete {
-  border: none;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  font-size: 22px;
+  height: 40px;
+  border: 1px solid #a40000;
   cursor: pointer;
-  display: row;
-  gap: 20px;
-  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .card__button {
+  padding: 0 14px;
+  border-radius: 20px;
   background-color: #050505;
-  color: red;
+  color: #d00000;
+  font-size: 15px;
+  font-weight: bold;
+  gap: 6px;
+}
+
+.card__button:hover {
+  background-color: #300000;
+  border-color: #d00000;
+  color: white;
+  transform: scale(1.06);
+}
+
+.card__dislike {
+  padding: 0 14px;
+  border-radius: 20px;
+  background-color: #050505;
+  color: #bbb;
+  font-size: 15px;
+  font-weight: bold;
+  gap: 6px;
+}
+
+.card__dislike:hover {
+  background-color: #300000;
+  border-color: #d00000;
+  color: white;
+  transform: scale(1.06);
 }
 
 .card__delete {
-  background-color: #040404;
-  color: white;
+  width: 40px;
+  border-radius: 50%;
+  background-color: #050505;
+  color: #bbb;
+  font-size: 18px;
 }
 
-.card_buttons {
-  display: flex;
-  justify-content: space-between;
-  margin-top: auto;
-  width: 100%;
-  gap: 20px;
+.card__delete:hover {
+  background-color: #a40000;
+  border-color: #d00000;
+  color: white;
+  transform: scale(1.08);
 }

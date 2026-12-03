@@ -1,66 +1,47 @@
 .top {
   max-width: 1100px;
   width: 92%;
-
-  margin: 40px auto;
-  padding: 25px;
-
-  background-color: #1c1c1c;
-
+  margin: 35px auto;
+  padding: 28px;
+  background: linear-gradient(145deg, #1c1c1c, #141414);
   border: 2px solid #a40000;
-  border-radius: 15px;
-
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
-
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
   box-sizing: border-box;
 }
 
 /* CONTENEDOR PRINCIPAL */
-
 .top_container {
   display: grid;
-
   grid-template-columns:
-    minmax(180px, 220px)
+    minmax(180px, 210px)
     minmax(200px, 1fr)
-    minmax(140px, 180px);
-
+    minmax(150px, 190px);
   align-items: center;
-
-  gap: clamp(20px, 4vw, 50px);
-
+  gap: clamp(20px, 4vw, 45px);
   width: 100%;
 }
 
 /* IMAGEN */
-
 .top_image {
   width: 100%;
-  max-width: 220px;
-
+  max-width: 210px;
   aspect-ratio: 1 / 1;
-
   object-fit: cover;
-
-  border-radius: 12px;
+  border-radius: 14px;
   border: 3px solid #a40000;
-
-  box-shadow: 0 0 12px rgba(208, 0, 0, 0.5);
+  box-shadow: 0 0 18px rgba(208, 0, 0, 0.55);
 }
 
 /* INFORMACIÓN */
-
 .top-left {
   display: flex;
-
   flex-direction: column;
-
   justify-content: center;
   align-items: center;
-
   width: 100%;
-
   text-align: center;
+  gap: 8px;
 }
 
 .top-middle {
@@ -68,83 +49,71 @@
 }
 
 /* BOTÓN AGREGAR */
-
 .top-right {
   display: flex;
-
   justify-content: center;
   align-items: center;
-
   width: 100%;
-
   margin: 0;
 }
 
 /* NOMBRE */
-
 .profile_name {
+  margin: 0;
   color: #d00000;
-
-  font-size: clamp(24px, 3vw, 32px);
-
-  text-shadow: 0 0 8px rgba(208, 0, 0, 0.7);
+  font-size: clamp(26px, 3.2vw, 36px);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(208, 0, 0, 0.75);
 }
 
 /* DESCRIPCIÓN */
-
 .profile_description {
-  color: white;
-
-  font-size: clamp(16px, 2vw, 20px);
-
+  margin: 4px 0 12px 0;
+  color: #bbb;
+  font-size: clamp(16px, 2vw, 19px);
   text-align: center;
 }
 
 /* BOTONES */
-
 .user_info_edit,
 .top_button button {
   background-color: #a40000;
-
   color: white;
-
-  border: none;
+  border: 1px solid #d00000;
   border-radius: 8px;
-
-  padding: 10px 16px;
-
+  padding: 11px 20px;
   font-size: 15px;
-
+  font-weight: bold;
+  letter-spacing: 0.5px;
   cursor: pointer;
-
   white-space: nowrap;
-
-  transition: 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .user_info_edit:hover,
 .top_button button:hover {
   background-color: #d00000;
-
-  transform: scale(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(208, 0, 0, 0.5);
 }
 
 /* BOTÓN AGREGAR */
-
 .top_button button {
   width: 100%;
-
-  max-width: 180px;
+  max-width: 190px;
 }
 
 /* ==================================
    TABLET
 ================================== */
-
 @media screen and (max-width: 800px) {
   .top {
     width: 94%;
-
     padding: 20px;
   }
 
@@ -153,7 +122,6 @@
       minmax(170px, 200px)
       minmax(180px, 1fr)
       minmax(125px, 150px);
-
     gap: 20px;
   }
 
@@ -164,7 +132,6 @@
   .user_info_edit,
   .top_button button {
     padding: 12px 18px;
-
     font-size: 15px;
   }
 }
@@ -172,40 +139,27 @@
 /* ==================================
    CELULAR
 ================================== */
-
 @media screen and (max-width: 700px) {
   .top {
     width: 92%;
-
     margin: 20px auto;
-
     padding: 20px;
   }
 
   .top_container {
     grid-template-columns: 1fr;
-
     justify-items: center;
-
     gap: 20px;
   }
 
   .top_image {
     width: 100%;
-
-    max-width: 280px;
+    max-width: 260px;
   }
 
-  .top-left {
-    width: 100%;
-  }
-
+  .top-left,
   .top-right {
     width: 100%;
-
-    display: flex;
-
-    justify-content: center;
   }
 
   .profile_name {
@@ -216,18 +170,12 @@
     font-size: 18px;
   }
 
-  /* BOTONES MÁS GRANDES */
-
   .user_info_edit,
   .top_button button {
     width: 100%;
-
     max-width: 320px;
-
     padding: 14px 20px;
-
     font-size: 17px;
-
     border-radius: 10px;
   }
 }
@@ -235,11 +183,9 @@
 /* ==================================
    CELULAR PEQUEÑO
 ================================== */
-
 @media screen and (max-width: 400px) {
   .top {
     width: 95%;
-
     padding: 15px;
   }
 
@@ -249,8 +195,7 @@
 
   .top_image {
     width: 100%;
-
-    max-width: 240px;
+    max-width: 230px;
   }
 
   .profile_name {
@@ -264,13 +209,9 @@
   .user_info_edit,
   .top_button button {
     width: 100%;
-
     max-width: 270px;
-
     padding: 14px 18px;
-
     font-size: 16px;
-
     border-radius: 10px;
   }
 }

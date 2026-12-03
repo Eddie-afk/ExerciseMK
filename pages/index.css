@@ -7,38 +7,41 @@
 @import url(../blocks/card.css);
 @import url(../blocks/card_container.css);
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(135deg, #050505, #141414, #300000);
+  background-attachment: fixed;
   color: white;
   font-family: Arial, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
+.content {
+  flex: 1;
 }
+
 .footer {
   margin-top: 40px;
-  padding: 20px;
-
+  padding: 24px 20px;
   text-align: center;
-
   background-color: #080808;
   color: #bbb;
-
   border-top: 2px solid #a40000;
 }
 
 .footer p {
-  margin: 5px 0;
-}
-
-.footer p:first-child {
-  color: #d00000;
-  font-weight: bold;
+  margin: 6px 0;
+  font-size: 14px;
 }
 
 .footer h3 {
+  margin: 0 0 8px 0;
   color: #d00000;
   text-shadow: 0 0 8px rgba(208, 0, 0, 0.7);
   letter-spacing: 3px;

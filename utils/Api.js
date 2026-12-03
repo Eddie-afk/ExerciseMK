@@ -24,19 +24,29 @@ class Api {
     }).then(this._checkResponse);
   }
 
+  updateCard(cardId, data) {
+    return fetch(`${this._baseUrl}/cards/${cardId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    }).then(this._checkResponse);
+  }
+
   deleteCard(cardId) {
     return fetch(`${this._baseUrl}/cards/${cardId}`, {
       method: "DELETE",
     }).then(this._checkResponse);
   }
 
-  updateLikes(cardId, likes) {
+  updateLikes(cardId, likes, dislikes) {
     return fetch(`${this._baseUrl}/cards/${cardId}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ likes }),
+      body: JSON.stringify({ likes, dislikes }),
     }).then(this._checkResponse);
   }
 }

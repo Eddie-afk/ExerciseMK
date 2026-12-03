@@ -1,14 +1,32 @@
 header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #080808;
-  padding: 15px 40px;
+  background-color: rgba(8, 8, 8, 0.95);
+  backdrop-filter: blur(6px);
+  padding: 14px 40px;
   border-bottom: 2px solid #a40000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
 }
 
 .header_logo {
   width: 48px;
   height: 48px;
   border-radius: 50%;
+  border: 2px solid #a40000;
+  box-shadow: 0 0 10px rgba(208, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.header_logo:hover {
+  transform: rotate(8deg) scale(1.05);
+}
+
+@media screen and (max-width: 600px) {
+  header {
+    padding: 12px 20px;
+  }
 }

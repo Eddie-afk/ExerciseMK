@@ -12,32 +12,38 @@ class Popup {
     this.popupTittle = this.element.querySelector(".popup_tittle");
 
     this.popupClose = this.element.querySelector(
-      ".popup_close_card, .popup_close_user",
+      ".popup_close_card, .popup_close_user, .popup_close_image, .popup_close_edit_card",
     );
   }
 
   open(title) {
     if (!this.element) return;
 
-    this.popupTittle.textContent = title;
+    if (this.popupTittle && title) {
+      this.popupTittle.textContent = title;
+    }
     this.element.classList.add("popup_open");
-
-    console.log("Se abrió el popup");
   }
 
   close() {
     if (!this.element) return;
 
     this.element.classList.remove("popup_open");
-
-    console.log("Se cerró el popup");
   }
 
   setEventListeners() {
-    if (!this.element || !this.popupClose) return;
+    if (!this.element) return;
 
-    this.popupClose.addEventListener("click", () => {
-      this.close();
+    if (this.popupClose) {
+      this.popupClose.addEventListener("click", () => {
+        this.close();
+      });
+    }
+
+    this.element.addEventListener("mousedown", (evt) => {
+      if (evt.target === this.element) {
+        this.close();
+      }
     });
   }
 }

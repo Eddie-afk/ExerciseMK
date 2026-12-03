@@ -22,9 +22,16 @@
 
     <main class="main">
       <section class="top">
-        <div class="popup" id="popup-image">
-          <div class="popup__container">
-            <div class="popup__content"></div>
+        <!-- POPUP VER IMAGEN Y DETALLES DE TARJETA -->
+        <div class="popup_image_modal" id="popup-image">
+          <div class="popup_container popup_image_container">
+            <button class="popup_close_image">X</button>
+            <img src="" alt="" class="popup__image" />
+            <h2 class="popup__title">Titulo</h2>
+            <p class="popup__description"></p>
+            <button type="button" class="popup__edit-btn">
+              Editar tarjeta
+            </button>
           </div>
         </div>
 
@@ -53,7 +60,6 @@
         </div>
 
         <!-- POPUP EDITAR USUARIO -->
-
         <div class="popup_user" id="popup_user">
           <div class="popup_container">
             <div class="popup_tittle">Titulo del Popup</div>
@@ -61,7 +67,7 @@
             <button class="popup_close_user">X</button>
 
             <div class="popup_content">
-              <form action="" class="form" id="user-name-popup">
+              <form action="" class="form" id="user-name-popup" novalidate>
                 <label for="user-name">Nombre</label>
 
                 <input
@@ -69,19 +75,24 @@
                   id="user-name"
                   class="form__input"
                   name="name"
+                  minlength="2"
                   maxlength="30"
                   required
                 />
+                <span class="form__input-error user-name-error"></span>
 
-                <label for="user-description"> Descripcion </label>
+                <label for="user-description">Descripcion</label>
 
                 <input
                   type="text"
                   id="user-description"
                   class="form__input"
                   name="description"
+                  minlength="2"
                   maxlength="100"
+                  required
                 />
+                <span class="form__input-error user-description-error"></span>
 
                 <button type="submit" class="form_button" id="form_button-user">
                   Save
@@ -92,7 +103,6 @@
         </div>
 
         <!-- POPUP AGREGAR TARJETA -->
-
         <div class="popup_card" id="popup_card">
           <div class="popup_container">
             <div class="popup_tittle">Titulo del Popup</div>
@@ -100,38 +110,104 @@
             <button class="popup_close_card">X</button>
 
             <div class="popup_content">
-              <form action="" class="form" id="form-characters">
-                <label for="card-name"> Nombre de personaje </label>
+              <form action="" class="form" id="form-characters" novalidate>
+                <label for="card-name">Nombre de personaje</label>
 
                 <input
                   type="text"
                   id="card-name"
                   class="form__input"
                   name="name"
+                  minlength="2"
+                  maxlength="30"
                   required
                 />
+                <span class="form__input-error card-name-error"></span>
 
-                <label for="card-link"> Link de imagen </label>
+                <label for="card-link">Link de imagen</label>
 
                 <input
-                  type="text"
+                  type="url"
                   id="card-link"
                   class="form__input"
                   name="link"
                   required
                 />
+                <span class="form__input-error card-link-error"></span>
 
-                <label for="card-description"> Descripcion </label>
+                <label for="card-description">Descripcion</label>
 
                 <input
                   type="text"
                   id="card-description"
                   class="form__input"
                   name="description"
+                  minlength="2"
+                  maxlength="100"
                 />
+                <span class="form__input-error card-description-error"></span>
 
                 <button type="submit" class="form_button" id="form_button-card">
                   Save
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- POPUP EDITAR TARJETA -->
+        <div class="popup_edit_card" id="popup_edit_card">
+          <div class="popup_container">
+            <div class="popup_tittle">Editar tarjeta</div>
+
+            <button class="popup_close_edit_card">X</button>
+
+            <div class="popup_content">
+              <form action="" class="form" id="form-edit-character" novalidate>
+                <label for="edit-card-name">Nombre de personaje</label>
+
+                <input
+                  type="text"
+                  id="edit-card-name"
+                  class="form__input"
+                  name="name"
+                  minlength="2"
+                  maxlength="30"
+                  required
+                />
+                <span class="form__input-error edit-card-name-error"></span>
+
+                <label for="edit-card-link">Link de imagen</label>
+
+                <input
+                  type="url"
+                  id="edit-card-link"
+                  class="form__input"
+                  name="link"
+                  required
+                />
+                <span class="form__input-error edit-card-link-error"></span>
+
+                <label for="edit-card-description">Descripcion</label>
+
+                <input
+                  type="text"
+                  id="edit-card-description"
+                  class="form__input"
+                  name="description"
+                  minlength="2"
+                  maxlength="100"
+                />
+                <span
+                  class="form__input-error edit-card-description-error"
+                ></span>
+
+                <button
+                  type="submit"
+                  class="form_button"
+                  id="form_button-edit-card"
+                >
+                  Guardar cambios
                 </button>
               </form>
             </div>
@@ -141,13 +217,11 @@
     </main>
 
     <!-- CONTENEDOR DE TARJETAS -->
-
     <section class="content">
       <div class="card_container"></div>
     </section>
 
     <!-- PLANTILLA DE TARJETAS -->
-
     <template id="card_template">
       <div class="card">
         <h2 class="card_title">Scorpion</h2>
@@ -158,6 +232,8 @@
 
         <div class="card__buttons">
           <button class="card__button">♥</button>
+
+          <button class="card__dislike">👎</button>
 
           <button class="card__delete">🗑</button>
         </div>

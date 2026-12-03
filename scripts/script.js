@@ -1,17 +1,48 @@
 import PopupWithForm from "./Components/PopupWithForm.js";
+import PopupWithImage from "./Components/PopupWithImage.js";
 import Card from "./Components/Card.js";
+import Section from "./Components/Section.js";
+import FormValidator from "./Components/FormValidator.js";
 import Api from "../utils/Api.js";
 
 // =========================
 // ELEMENTOS DEL HTML
 // =========================
 const api = new Api("https://6aec8855fc3b911e6fd54908.mockapi.io/api/v1");
+window.api = api;
 
 const userInfoEdit = document.querySelector(".user_info_edit");
 const cardInfoEdit = document.querySelector(".top_button button");
 
 const userInfoName = document.querySelector(".profile_name");
 const userInfoDescription = document.querySelector(".profile_description");
+
+const formUserElement = document.querySelector("#user-name-popup");
+const formCardElement = document.querySelector("#form-characters");
+const formEditCardElement = document.querySelector("#form-edit-character");
+
+// =========================
+// CONFIGURACIÓN DE VALIDACIÓN
+// =========================
+const validationConfig = {
+  formSelector: ".form",
+  inputSelector: ".form__input",
+  submitButtonSelector: ".form_button",
+  inactiveButtonClass: "form_button_disabled",
+  inputErrorClass: "form__input_type_error",
+  errorClass: "form__input-error_active",
+};
+
+const userFormValidator = new FormValidator(validationConfig, formUserElement);
+const cardFormValidator = new FormValidator(validationConfig, formCardElement);
+const editCardFormValidator = new FormValidator(
+  validationConfig,
+  formEditCardElement,
+);
+
+userFormValidator.enableValidation();
+cardFormValidator.enableValidation();
+editCardFormValidator.enableValidation();
 
 // =========================
 // PERSONAJES PREDETERMINADOS
@@ -23,6 +54,7 @@ const data = [
     link: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNGoaox9AzrBuOXDqSGcmFqLThUpKn52ZFtue3ta_-H0YS1_OKyuJHRpo&s=10",
     description: "Lin-Kuei",
     likes: 0,
+    dislikes: 0,
     isLocal: true,
   },
   {
@@ -31,6 +63,7 @@ const data = [
     link: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRK8KRT7eHuj9C8shPQ_R6TB4DpSqSUD_oOZ0QGKPJicndfjmbUo9sKrE8&s=10",
     description: "Lin-Kuei",
     likes: 0,
+    dislikes: 0,
     isLocal: true,
   },
   {
@@ -39,6 +72,7 @@ const data = [
     link: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa2NOC_Aq5DRYdofU-_Ouy_1g5JQE2GQnHksXFFJcVG2aChWT9H3n0zVV9&s=10",
     description: "Shaolin",
     likes: 0,
+    dislikes: 0,
     isLocal: true,
   },
 ];
@@ -81,22 +115,88 @@ try {
 }
 
 // =========================
-// FUNCIÓN PARA INSTANCIAR TARJETAS
+// ESTADO DE TARJETA EN EDICIÓN
 // =========================
-const renderCard = (personaje) => {
-  const card = new Card(personaje, "#card_template", {
+let cardBeingEdited = null;
+
+// =========================
+// POPUP EDITAR TARJETA
+// =========================
+const popupEditCard = new PopupWithForm("#popup_edit_card", (formData) => {
+  if (!cardBeingEdited) return;
+
+  const { cardData, cardInstance } = cardBeingEdited;
+
+  const updatedFields = {
+    title: formData.name,
+    link: formData.link,
+    description: formData.description,
+  };
+
+  if (cardData.isLocal) {
+    cardInstance.updateData(updatedFields);
+    saveCards();
+    cardBeingEdited = null;
+  } else {
+    api
+      .updateCard(cardData.id, {
+        ...updatedFields,
+        likes: cardData.likes || 0,
+        dislikes: cardData.dislikes || 0,
+      })
+      .then((updatedFromApi) => {
+        cardInstance.updateData(updatedFromApi);
+        cardBeingEdited = null;
+      })
+      .catch((err) => console.error("Error al editar tarjeta:", err));
+  }
+});
+
+// =========================
+// POPUP VER IMAGEN Y DETALLES
+// =========================
+const popupImage = new PopupWithImage(
+  "#popup-image",
+  (cardData, cardInstance) => {
+    cardBeingEdited = { cardData, cardInstance };
+
+    popupEditCard.setInputValues({
+      name: cardData.title,
+      link: cardData.link,
+      description: cardData.description,
+    });
+
+    editCardFormValidator.resetValidation();
+    popupEditCard.open("Editar tarjeta");
+  },
+);
+
+// =========================
+// CREAR NODO DE TARJETA
+// =========================
+const createCardElement = (item) => {
+  const card = new Card(item, "#card_template", {
     handleLikeClick: (cardData) => {
       if (cardData.isLocal) {
         saveCards();
       } else {
         api
-          .updateLikes(cardData.id, cardData.likes)
+          .updateLikes(cardData.id, cardData.likes || 0, cardData.dislikes || 0)
           .catch((err) => console.error("Error al actualizar like:", err));
+      }
+    },
+    handleDislikeClick: (cardData) => {
+      if (cardData.isLocal) {
+        saveCards();
+      } else {
+        api
+          .updateLikes(cardData.id, cardData.likes || 0, cardData.dislikes || 0)
+          .catch((err) => console.error("Error al actualizar dislike:", err));
       }
     },
     handleDeleteClick: (cardData, cardElement) => {
       if (cardData.isLocal) {
-        personajes = personajes.filter((item) => item.id !== cardData.id);
+        personajes = personajes.filter((el) => el.id !== cardData.id);
         saveCards();
         cardElement.remove();
       } else {
@@ -108,24 +208,45 @@ const renderCard = (personaje) => {
           .catch((err) => console.error("Error al eliminar tarjeta:", err));
       }
     },
+    handleCardClick: (cardData, cardInstance) => {
+      popupImage.open(cardData, cardInstance);
+    },
   });
 
-  card.render();
+  return card.generateCard();
 };
 
 // =========================
-// MOSTRAR TARJETAS (LOCAL + API)
+// MOSTRAR TARJETAS CON SECTION (LOCAL + API)
 // =========================
-personajes.forEach((personaje) => {
-  renderCard(personaje);
-});
+const cardSection = new Section(
+  {
+    items: personajes,
+    renderer: (item) => {
+      const cardElement = createCardElement(item);
+      cardSection.addItem(cardElement);
+    },
+  },
+  ".card_container",
+);
+
+cardSection.renderItems();
 
 api
   .getCards()
   .then((cardsFromApi) => {
-    cardsFromApi.forEach((personaje) => {
-      renderCard(personaje);
-    });
+    const apiSection = new Section(
+      {
+        items: cardsFromApi,
+        renderer: (item) => {
+          const cardElement = createCardElement(item);
+          apiSection.addItem(cardElement);
+        },
+      },
+      ".card_container",
+    );
+
+    apiSection.renderItems();
   })
   .catch((err) => console.error("Error al cargar tarjetas de la API:", err));
 
@@ -153,12 +274,14 @@ const popupNewCard = new PopupWithForm("#popup_card", (data) => {
     link: data.link,
     description: data.description,
     likes: 0,
+    dislikes: 0,
   };
 
   api
     .addCard(nuevoPersonaje)
     .then((cardCreada) => {
-      renderCard(cardCreada);
+      const cardElement = createCardElement(cardCreada);
+      cardSection.addItem(cardElement);
     })
     .catch((err) => {
       console.error("No se pudo guardar en API, guardando localmente:", err);
@@ -169,7 +292,8 @@ const popupNewCard = new PopupWithForm("#popup_card", (data) => {
       };
       personajes.push(personajeLocal);
       saveCards();
-      renderCard(personajeLocal);
+      const cardElement = createCardElement(personajeLocal);
+      cardSection.addItem(cardElement);
     });
 });
 
@@ -178,6 +302,8 @@ const popupNewCard = new PopupWithForm("#popup_card", (data) => {
 // =========================
 popupUser.setEventListeners();
 popupNewCard.setEventListeners();
+popupEditCard.setEventListeners();
+popupImage.setEventListeners();
 
 // =========================
 // ABRIR POPUP EDITAR USUARIO
@@ -187,7 +313,7 @@ userInfoEdit.addEventListener("click", () => {
     name: userInfoName.textContent,
     description: userInfoDescription.textContent,
   });
-
+  userFormValidator.resetValidation();
   popupUser.open("Editar usuario");
 });
 
@@ -195,5 +321,7 @@ userInfoEdit.addEventListener("click", () => {
 // ABRIR POPUP AGREGAR TARJETA
 // =========================
 cardInfoEdit.addEventListener("click", () => {
+  formCardElement.reset();
+  cardFormValidator.resetValidation();
   popupNewCard.open("Agregar tarjeta");
 });

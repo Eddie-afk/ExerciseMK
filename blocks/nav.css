@@ -4,6 +4,26 @@
 }
 
 .nav_links {
+  margin: 0;
+  padding: 0;
   list-style-type: none;
   color: white;
+}
+
+.nav_link {
+  padding: 8px 16px;
+  border: 1px solid #a40000;
+  border-radius: 8px;
+  background-color: #141414;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nav_link:hover {
+  background-color: #a40000;
+  border-color: #d00000;
 }
