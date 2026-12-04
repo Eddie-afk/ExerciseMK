@@ -10,7 +10,7 @@ import Api from "../utils/Api.js";
 // =========================
 const api = new Api(
   "https://6aec8855fc3b911e6fd54908.mockapi.io/api/v1", // Endpoint principal (tarjetas)
-  "TU_SEGUNDO_ENDPOINT_AQUI", // Segundo endpoint (usuarios)
+  "https://6b1175ed1d9340df4e96f34e.mockapi.io/api/v1", // Segundo endpoint (usuarios)
 );
 window.api = api;
 
